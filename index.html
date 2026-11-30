@@ -1,52 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photon Maze · Modular Build</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a101e">
+<meta name="description" content="Aim a beam through a cabinet of brass mirrors and cut crystals. A free optical puzzle by Henry Shi.">
+<title>Photon Maze · Henry Shi</title>
+<link rel="stylesheet" href="observatory.css?v=prism1">
+<script defer src="js/vec2.js"></script>
+<script defer src="js/maze.js"></script>
+<script defer src="optics.js?v=prism1"></script>
+<script defer src="optical-art.js?v=prism1"></script>
+<script defer src="chambers.js?v=prism1"></script>
 </head>
 <body>
-
-<div id="game-container">
-    <canvas id="gameCanvas"></canvas>
-
-    <div class="ui-layer">
-
-        <div class="hud-top">
-            <div class="level-info">
-                LEVEL <span id="level-txt">1</span>
-                <div id="level-desc" class="level-tag"></div>
-                Attempts: <span id="attempts-txt">0</span>
-            </div>
-
-            <div class="stats-panel">
-                <div class="stat-row"><span>CURRENT</span><span id="stat-current">0</span></div>
-                <div class="stat-row"><span>BEST</span><span id="stat-best">--</span></div>
-                <div class="stat-divider"></div>
-                <div class="stat-row"><span>OPTIMAL SUM</span><span id="stat-opt-total">0</span></div>
-                <div class="stat-row"><span>SESSION</span><span id="stat-session-total">0</span></div>
-            </div>
-        </div>
-
-        <div id="win-overlay">
-            <h1>LEVEL CLEAR</h1>
-            <p id="win-stats"></p>
-            <button onclick="game.retryLevel()">Retry</button>
-            <button onclick="game.nextLevel()">Next</button>
-        </div>
-
-        <div class="hud-bottom">
-            <button onclick="game.resetLevel()">Reset</button>
-            <button onclick="game.clearHistory()">Clear Trails</button>
-        </div>
+<main>
+  <header class="mast"><h1>Photon <em>Maze</em></h1><div class="menu"><label for="room">Chamber</label><select id="room"></select></div></header>
+  <div class="instrument">
+    <div class="upper"><div><p id="chapter"></p><h2 id="room-name"></h2></div><dl class="score"><div><dt>Shots</dt><dd id="shots">0</dd></div><div><dt>Best path</dt><dd id="best">—</dd></div></dl></div>
+    <div class="stage">
+      <canvas id="board" width="1000" height="550" tabindex="0" aria-label="Optical puzzle board. Click or tap to fire. Use left and right arrow keys to aim, Shift with an arrow for fine adjustments, and Enter to fire."></canvas>
+      <section id="win" hidden role="region" aria-labelledby="win-heading"><div><p>Receiver illuminated</p><h2 id="win-heading" tabindex="-1">Chamber clear</h2><p id="result"></p><button id="advance" class="primary">Next chamber</button> <button id="replay">Retry</button></div></section>
     </div>
-</div>
-
-<script src="js/config.js"></script>
-<script src="js/vec2.js"></script>
-<script src="js/maze.js"></script>
-<script src="js/game.js"></script>
-<script src="js/main.js"></script>
+    <div class="console"><div class="dial"><label for="angle">Aim <output id="degrees" for="angle">0°</output></label><input type="range" id="angle" min="-180" max="180" step=".25" value="0"></div><button id="fire" class="primary">Fire beam</button><button id="hint">Align hint</button></div>
+  </div>
+  <div class="below"><p id="guide"></p><div class="tools"><button id="trails">Clear trails</button><button id="reset">Reset chamber</button></div></div>
+  <p id="message" role="status" aria-live="polite"></p>
+  <footer><span id="progress"></span><a href="button.html?return=game">Bonus button challenge ↗</a></footer>
+</main>
 </body>
 </html>
