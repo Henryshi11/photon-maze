@@ -60,7 +60,7 @@
       art.beam(ctx,guideRay.points,{hue:215,progress:1,age:.30,glassExits:guideRay.glassExits});
       art.beam(ctx,guideRay.points.slice(0,2),{preview:true,progress:1});
     }
-    if(flight)art.beam(ctx,flight.points,{hue:flight.hue,progress:Math.min(1,(time-flight.start)/flight.duration),success:flight.success,glassExits:flight.glassExits});
+    if(flight)art.beam(ctx,flight.points,{inFlight:true,hue:flight.hue,progress:Math.min(1,(time-flight.start)/flight.duration),success:flight.success,glassExits:flight.glassExits});
     art.lens(ctx,room.emitter.x,room.emitter.y,19,false,angle*Math.PI/180,time/1000);
     art.lens(ctx,room.receiver.x,room.receiver.y,room.radius,true,0,time/1000,won);
   }

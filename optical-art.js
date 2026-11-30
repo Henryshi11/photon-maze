@@ -90,6 +90,19 @@
       else circle(c, x, y, .28 + strength * .64, `rgba(174,197,235,${.05 + strength * .24})`);
     }
 
+    // Each chamber has its own small star atlas etched into the top bezel.
+    const starfield = random(parseInt(theme.slice(1),16) || 11);
+    let prior = null;
+    c.save();
+    for (let i=0; i<9; i++) {
+      const p={x:42+i*15+starfield()*8,y:32+starfield()*28};
+      if(prior) stroke(c,[prior,p],theme+"50",.6);
+      circle(c,p.x,p.y,1+starfield()*1.3,theme+"ac");
+      if(i===2||i===7)star(c,p.x,p.y,3.35,"#ffedc8bc");
+      prior=p;
+    }
+    c.restore();
+
     // Recessed celestial instrument scale under the board.
     c.save(); c.translate(488, 282); c.scale(1, .96);
     for (const r of [115, 120, 174, 226, 231]) circle(c, 0, 0, r, '#bcc6cb12', .8);
@@ -297,6 +310,27 @@
       }
       stroke(c,track,options.success?'#fff3cf':'#e5faff',1.55);
       const tip=track[track.length-1]; star(c,tip.x,tip.y,options.success?6:4,'#fff6d8');
+      if (options.inFlight && options.progress<1) {
+        // A reflection lights its contact point just after the wave crosses it.
+        let behind=0;
+        for(let i=track.length-2;i>0;i--) {
+          behind+=distance(track[i],track[i+1]);
+          if(behind>94)break;
+          const p=track[i], fade=1-behind/94, radius=3+behind*.14;
+          c.save();c.globalAlpha*=fade*.81;
+          circle(c,p.x,p.y,radius,"#e6e9ff",1.1);
+          for(let j=0;j<5;j++){
+            const a=i*1.73+j*TAU/5, r=radius+1.4;
+            stroke(c,[{x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r},{x:p.x+Math.cos(a)*(r+2.5*fade),y:p.y+Math.sin(a)*(r+2.5*fade)}],"#ffdf9c",.9);
+          }
+          c.restore();
+        }
+        glow(c,tip.x,tip.y,15,"#aecbff66");
+        const a=track[track.length-2],angle=Math.atan2(tip.y-a.y,tip.x-a.x);
+        c.save();c.translate(tip.x,tip.y);c.rotate(angle);
+        polygon(c,[{x:4.5,y:0},{x:-4,y:-2},{x:-15,y:0},{x:-4,y:2}],"#f7ffff");c.restore();
+      }
+
     }
     c.restore();
   }
